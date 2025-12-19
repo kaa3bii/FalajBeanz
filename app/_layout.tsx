@@ -4,13 +4,15 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { I18nManager } from 'react-native';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
+import { Colors } from '@/theme';
 
 export {
   // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
+  ErrorBoundary
 } from 'expo-router';
 
 export const unstable_settings = {
@@ -18,8 +20,26 @@ export const unstable_settings = {
   initialRouteName: '(tabs)',
 };
 
+// Enable RTL for Arabic
+I18nManager.allowRTL(true);
+I18nManager.forceRTL(true);
+
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
+
+// Custom light theme for Falaj
+const FalajTheme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    primary: Colors.primary,
+    background: Colors.cream,
+    card: Colors.white,
+    text: Colors.darkText,
+    border: Colors.softTeal,
+    notification: Colors.primary,
+  },
+};
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -49,10 +69,24 @@ function RootLayoutNav() {
   const colorScheme = useColorScheme();
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : FalajTheme}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+        <Stack.Screen
+          name="map"
+          options={{
+            presentation: 'modal',
+            headerTitle: 'الخريطة',
+            headerTitleAlign: 'center',
+          }}
+        />
+        <Stack.Screen
+          name="supplier/[id]"
+          options={{
+            headerTitle: 'المورد',
+            headerTitleAlign: 'center',
+          }}
+        />
       </Stack>
     </ThemeProvider>
   );

@@ -1,57 +1,116 @@
-import React from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { Link, Tabs } from 'expo-router';
-import { Pressable } from 'react-native';
-
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
 import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+import { Colors } from '@/theme';
+import { Tabs } from 'expo-router';
+import { Award, Droplet, HandHelping, User, Wallet } from 'lucide-react-native';
+import React from 'react';
+import { Image, View } from 'react-native';
 
-// You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
-function TabBarIcon(props: {
-  name: React.ComponentProps<typeof FontAwesome>['name'];
-  color: string;
-}) {
-  return <FontAwesome size={28} style={{ marginBottom: -3 }} {...props} />;
-}
+// Import logos
+const FLogo = require('@/assets/images/F.png');
+const DropLogo = require('@/assets/images/Drop.png');
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
-      }}>
+        tabBarActiveTintColor: Colors.primary,
+        tabBarInactiveTintColor: Colors.grayText,
+        tabBarStyle: {
+          backgroundColor: Colors.white,
+          borderTopWidth: 0,
+          elevation: 0,
+          shadowColor: Colors.deepTeal,
+          shadowOffset: { width: 0, height: -4 },
+          shadowOpacity: 0.05,
+          shadowRadius: 12,
+          height: 85,
+          paddingTop: 8,
+          paddingBottom: 25,
+        },
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: '500',
+          marginTop: 4,
+        },
+        headerShown: useClientOnlyValue(false, false),
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable>
-                {({ pressed }) => (
-                  <FontAwesome
-                    name="info-circle"
-                    size={25}
-                    color={Colors[colorScheme ?? 'light'].text}
-                    style={{ marginRight: 15, opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
+          title: 'الرئيسية',
+          tabBarIcon: ({ color, focused }) => (
+            <Image
+              source={FLogo}
+              style={{
+                width: 26,
+                height: 26,
+                tintColor: color,
+              }}
+              resizeMode="contain"
+            />
           ),
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="rewards"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
+          title: 'المكافآت',
+          tabBarIcon: ({ color, focused }) => (
+            <Award
+              size={24}
+              color={color}
+              strokeWidth={focused ? 2.5 : 1.5}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="wallet"
+        options={{
+          title: 'المحفظة',
+          tabBarIcon: ({ color, focused }) => (
+            <Wallet
+              size={24}
+              color={color}
+              strokeWidth={focused ? 2.5 : 1.5}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="offers"
+        options={{
+          title: 'تبرع',
+          tabBarIcon: ({ color, focused }) => (
+            <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+              <Droplet
+                size={16}
+                color={color}
+                fill={focused ? color : 'transparent'}
+                strokeWidth={focused ? 2.5 : 1.5}
+                style={{ marginBottom: -5 }}
+              />
+              <HandHelping
+                size={24}
+                color={color}
+                strokeWidth={focused ? 2.5 : 1.5}
+              />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'الملف',
+          tabBarIcon: ({ color, focused }) => (
+            <User
+              size={24}
+              color={color}
+              strokeWidth={focused ? 2.5 : 1.5}
+            />
+          ),
         }}
       />
     </Tabs>

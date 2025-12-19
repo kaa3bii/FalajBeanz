@@ -1,19 +1,20 @@
-const tintColorLight = '#2f95dc';
-const tintColorDark = '#fff';
+// Falaj Color Constants for React Navigation
+const tintColorLight = '#129990';
+const tintColorDark = '#90D1CA';
 
 export default {
   light: {
-    text: '#000',
-    background: '#fff',
+    text: '#1A3C3B',
+    background: '#FFFBDE',
     tint: tintColorLight,
-    tabIconDefault: '#ccc',
+    tabIconDefault: '#5A7A79',
     tabIconSelected: tintColorLight,
   },
   dark: {
-    text: '#fff',
-    background: '#000',
+    text: '#FFFBDE',
+    background: '#096B68',
     tint: tintColorDark,
-    tabIconDefault: '#ccc',
+    tabIconDefault: '#90D1CA',
     tabIconSelected: tintColorDark,
   },
 };
