@@ -8,8 +8,7 @@ export default function MapScreen() {
     const insets = useSafeAreaInsets();
 
     return (
-        <View style={[styles.container, { paddingTop: insets.top }]}>
-            <View style={styles.content}>
+        <View style={[styles.content, { paddingTop: insets.top }]}>
                 <View style={styles.iconContainer}>
                     <MapPin size={64} color={Colors.primary} strokeWidth={1.5} />
                 </View>
@@ -29,16 +28,11 @@ export default function MapScreen() {
                         <MapPin size={32} color={Colors.white} fill={Colors.primary} strokeWidth={2} />
                     </View>
                 </View>
-            </View>
         </View>
     );
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: Colors.cream,
-    },
     content: {
         flex: 1,
         alignItems: 'center',

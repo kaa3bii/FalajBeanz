@@ -1,6 +1,6 @@
 import { Supplier } from '@/data/mockHome';
-import { Colors, Radius, Spacing } from '@/theme';
-import { Droplet, Star } from 'lucide-react-native';
+import { Colors, Spacing } from '@/theme';
+import { Star } from 'lucide-react-native';
 import React from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -10,55 +10,43 @@ interface SupplierListItemProps {
 }
 
 export default function SupplierListItem({ supplier, onPress }: SupplierListItemProps) {
-    const getStatusStyle = () => {
-        switch (supplier.status) {
-            case 'new':
-                return { bg: Colors.mint, text: Colors.deepTeal, label: 'جديد' };
-            case 'closed':
-                return { bg: Colors.lightGray, text: Colors.grayText, label: 'مغلق' };
-            default:
-                return null;
-        }
-    };
-
-    const statusStyle = getStatusStyle();
+    const isNew = supplier.status === 'new';
 
     return (
         <TouchableOpacity style={styles.container} onPress={onPress} activeOpacity={0.7}>
-            {/* Right side (RTL Start): Avatar */}
-            <View style={[styles.avatar, { backgroundColor: supplier.logo ? Colors.white : supplier.logoColor }]}>
+            {/* Logo (Right side for RTL) */}
+            <View style={styles.logoContainer}>
                 {supplier.logo ? (
                     <Image source={supplier.logo} style={styles.logoImage} resizeMode="contain" />
                 ) : (
-                    <Droplet size={20} color={Colors.white} fill={Colors.white} strokeWidth={0} />
+                    <View style={[styles.logoPlaceholder, { backgroundColor: supplier.logoColor }]}>
+                        <Text style={styles.logoInitial}>{supplier.name.charAt(0)}</Text>
+                    </View>
                 )}
             </View>
 
-            {/* Center: Content */}
+            {/* Content (Center) */}
             <View style={styles.content}>
+                {/* Company Name */}
                 <Text style={styles.name} numberOfLines={1}>{supplier.name}</Text>
 
-                <Text style={styles.distance} numberOfLines={1}>
+                {/* Distance + Location */}
+                <Text style={styles.locationText} numberOfLines={1}>
                     {supplier.distance} · {supplier.location}
                 </Text>
 
+                {/* Rating Row */}
                 <View style={styles.ratingRow}>
-                    <Star size={14} color="#FFC107" fill="#FFC107" />
+                    <Star size={12} color="#FFC107" fill="#FFC107" />
                     <Text style={styles.rating}>{supplier.rating}</Text>
                     <Text style={styles.reviewCount}>({supplier.reviewCount})</Text>
                 </View>
             </View>
 
-            {/* Left side (RTL End): Badge/Status */}
-            <View style={styles.leftSection}>
-                {statusStyle ? (
-                    <View style={[styles.statusPill, { backgroundColor: statusStyle.bg }]}>
-                        <Text style={[styles.statusText, { color: statusStyle.text }]}>
-                            {statusStyle.label}
-                        </Text>
-                    </View>
-                ) : (
-                    <View /> /* Spacer or other info */
+            {/* Badge (Left side for RTL) */}
+            <View style={styles.badgeContainer}>
+                {isNew && (
+                    <Text style={styles.newBadge}>New</Text>
                 )}
             </View>
         </TouchableOpacity>
@@ -67,74 +55,82 @@ export default function SupplierListItem({ supplier, onPress }: SupplierListItem
 
 const styles = StyleSheet.create({
     container: {
-        flexDirection: 'row-reverse', // RTL: Logo on Right, Badge on Left
-        alignItems: 'flex-start', // Top align or center? Reference items look top aligned or centered. Let's use center for now but logo might be taller.
+        flexDirection: 'row-reverse', // RTL layout
+        alignItems: 'center',
         paddingHorizontal: Spacing.lg,
         paddingVertical: Spacing.md,
-        backgroundColor: Colors.white,
-        borderBottomWidth: 1,
-        borderBottomColor: '#F0F0F0', // Light separator
+        backgroundColor: 'transparent',
+        borderBottomWidth: StyleSheet.hairlineWidth,
+        borderBottomColor: 'rgba(9, 107, 104, 0.15)',
     },
-    avatar: {
-        width: 50,
-        height: 50,
-        borderRadius: Radius.full,
+    logoContainer: {
+        width: 56,
+        height: 56,
+        borderRadius: 28,
+        overflow: 'hidden',
+        backgroundColor: '#F5F5F5',
         alignItems: 'center',
         justifyContent: 'center',
-        overflow: 'hidden',
         borderWidth: 1,
         borderColor: '#EEEEEE',
     },
     logoImage: {
-        width: 38,
-        height: 38,
+        width: 56,
+        height: 56,
+        borderRadius: 28,
+    },
+    logoPlaceholder: {
+        width: 56,
+        height: 56,
+        borderRadius: 28,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    logoInitial: {
+        fontSize: 24,
+        fontWeight: '700',
+        color: Colors.white,
     },
     content: {
         flex: 1,
-        marginRight: Spacing.md, // Spacing from Logo
-        alignItems: 'flex-end', // Align text to Right
-        justifyContent: 'center',
+        marginRight: Spacing.md,
+        alignItems: 'flex-end', // RTL text alignment
     },
     name: {
-        fontSize: 16,
-        fontWeight: '700',
-        color: Colors.deepTeal,
+        fontSize: 15,
+        fontWeight: '600',
+        color: Colors.darkText,
         textAlign: 'right',
-        marginBottom: 4,
+        marginBottom: 2,
     },
-    distance: {
+    locationText: {
         fontSize: 13,
-        color: '#666666', // Gray text
+        color: Colors.grayText,
         textAlign: 'right',
         marginBottom: 4,
     },
     ratingRow: {
-        flexDirection: 'row-reverse', // RTL
+        flexDirection: 'row-reverse',
         alignItems: 'center',
         gap: 4,
     },
     rating: {
         fontSize: 13,
-        fontWeight: '600',
-        color: Colors.deepTeal,
+        fontWeight: '500',
+        color: Colors.darkText,
     },
     reviewCount: {
         fontSize: 13,
-        color: '#666666',
+        color: Colors.grayText,
     },
-    leftSection: {
-        minWidth: 50,
-        alignItems: 'flex-start', // Align badge to left
-        justifyContent: 'flex-start',
-        paddingTop: 2, // Slight offset to align with text top
+    badgeContainer: {
+        minWidth: 40,
+        alignItems: 'flex-start',
+        justifyContent: 'center',
     },
-    statusPill: {
-        paddingHorizontal: 8,
-        paddingVertical: 4,
-        borderRadius: Radius.md,
-    },
-    statusText: {
-        fontSize: 12,
+    newBadge: {
+        fontSize: 13,
         fontWeight: '600',
+        color: '#0096FF',
     },
 });

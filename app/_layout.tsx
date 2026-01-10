@@ -1,5 +1,5 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -7,7 +7,6 @@ import { useEffect } from 'react';
 import { I18nManager } from 'react-native';
 import 'react-native-reanimated';
 
-import { useColorScheme } from '@/components/useColorScheme';
 import { Colors } from '@/theme';
 
 export {
@@ -33,7 +32,7 @@ const FalajTheme = {
   colors: {
     ...DefaultTheme.colors,
     primary: Colors.primary,
-    background: Colors.cream,
+    background: Colors.white,
     card: Colors.white,
     text: Colors.darkText,
     border: Colors.softTeal,
@@ -66,10 +65,8 @@ export default function RootLayout() {
 }
 
 function RootLayoutNav() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : FalajTheme}>
+    <ThemeProvider value={FalajTheme}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
@@ -83,8 +80,13 @@ function RootLayoutNav() {
         <Stack.Screen
           name="supplier/[id]"
           options={{
-            headerTitle: 'المورد',
-            headerTitleAlign: 'center',
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="branch/[id]"
+          options={{
+            headerShown: false,
           }}
         />
       </Stack>

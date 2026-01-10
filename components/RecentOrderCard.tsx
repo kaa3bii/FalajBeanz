@@ -35,7 +35,7 @@ export default function RecentOrderCard({
                 </View>
 
                 {/* Chevron - Left for RTL */}
-                <ChevronLeft size={20} color="#666666" />
+                <ChevronLeft size={20} color={Colors.grayText} />
             </View>
         </TouchableOpacity>
     );
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     },
     itemsDescription: {
         fontSize: 13, // Reduced from 14
-        color: '#666666',
+        color: Colors.grayText,
         textAlign: 'right',
     },
 });

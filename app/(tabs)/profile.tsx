@@ -1,4 +1,3 @@
-import BeanzStyleBackground from '@/components/BeanzStyleBackground';
 import { Colors, Radius, Spacing } from '@/theme';
 import { Bell, ChevronLeft, Droplet, HelpCircle, LogOut, Pencil, Settings, ShoppingBag, Trash2, User, Users } from 'lucide-react-native';
 import React from 'react';
@@ -83,7 +82,6 @@ export default function ProfileScreen() {
     const insets = useSafeAreaInsets();
 
     return (
-        <BeanzStyleBackground>
             <View style={[styles.container, { paddingTop: insets.top }]}>
                 {/* Header */}
                 <View style={styles.header}>
@@ -146,7 +144,6 @@ export default function ProfileScreen() {
                     <View style={styles.bottomPadding} />
                 </ScrollView>
             </View>
-        </BeanzStyleBackground>
     );
 }
 

@@ -1,4 +1,3 @@
-import BeanzStyleBackground from '@/components/BeanzStyleBackground';
 import { Colors, Radius, Spacing } from '@/theme';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Bell, ChevronLeft, Droplet, Flame, Share2 } from 'lucide-react-native';
@@ -41,108 +40,106 @@ export default function RewardsScreen() {
     const progressPercent = (currentPoints / nextLevelPoints) * 100;
 
     return (
-        <BeanzStyleBackground>
-            <View style={[styles.container, { paddingTop: insets.top }]}>
-                {/* Header */}
-                <View style={styles.header}>
-                    <TouchableOpacity style={styles.bellButton}>
-                        <Bell size={24} color={Colors.deepTeal} strokeWidth={2} />
-                    </TouchableOpacity>
+        <View style={[styles.container, { paddingTop: insets.top }]}>
+            {/* Header */}
+            <View style={styles.header}>
+                <TouchableOpacity style={styles.bellButton}>
+                    <Bell size={24} color={Colors.deepTeal} strokeWidth={2} />
+                </TouchableOpacity>
 
-                    <View style={styles.headerCenter}>
-                        <Text style={styles.title}>المكافآت</Text>
-                    </View>
-
-                    <TouchableOpacity style={styles.shareButton}>
-                        <Share2 size={18} color={Colors.primary} strokeWidth={2} />
-                        <Text style={styles.shareText}>مشاركة</Text>
-                    </TouchableOpacity>
+                <View style={styles.headerCenter}>
+                    <Text style={styles.title}>المكافآت</Text>
                 </View>
 
-                <ScrollView
-                    style={styles.scrollView}
-                    contentContainerStyle={styles.scrollContent}
-                    showsVerticalScrollIndicator={false}
-                >
-                    {/* Level Card */}
-                    <LinearGradient
-                        colors={['#F5E6C8', '#EED9A8', '#E8CC88']}
-                        start={{ x: 0, y: 0 }}
-                        end={{ x: 1, y: 1 }}
-                        style={styles.levelCard}
-                    >
-                        {/* Decorative circles */}
-                        <View style={styles.levelDecorCircle1} />
-                        <View style={styles.levelDecorCircle2} />
-
-                        <View style={styles.levelHeader}>
-                            <Text style={styles.levelTitle}>المستوى البرونزي</Text>
-                            <TouchableOpacity style={styles.detailsButton}>
-                                <Text style={styles.detailsText}>التفاصيل</Text>
-                                <ChevronLeft size={16} color={Colors.darkText} />
-                            </TouchableOpacity>
-                        </View>
-
-                        <View style={styles.pointsDisplay}>
-                            <View style={styles.pointsLeft}>
-                                <Text style={styles.pointsNumber}>{currentPoints}</Text>
-                                <Text style={styles.pointsLabel}>نقطة</Text>
-                            </View>
-                            <Text style={styles.pointsTarget}>{nextLevelPoints}</Text>
-                        </View>
-
-                        {/* Progress Bar */}
-                        <View style={styles.progressContainer}>
-                            <View style={styles.progressTrack}>
-                                <View style={[styles.progressFill, { width: `${progressPercent}%` }]} />
-                            </View>
-                        </View>
-
-                        <View style={styles.levelFooter}>
-                            <Text style={styles.levelFooterText}>الحالي</Text>
-                            <Text style={styles.levelFooterText}>للوصول للفضي</Text>
-                        </View>
-                    </LinearGradient>
-
-                    {/* Drops (Points) Card */}
-                    <View style={styles.sectionCard}>
-                        <View style={styles.sectionHeader}>
-                            <Text style={styles.sectionTitle}>القطرات</Text>
-                            <TouchableOpacity style={styles.moreButton}>
-                                <Text style={styles.moreText}>المزيد</Text>
-                                <ChevronLeft size={16} color={Colors.primary} />
-                            </TouchableOpacity>
-                        </View>
-                        <Text style={styles.sectionSubtitle}>اجمع واستبدل نقاط المكافآت</Text>
-
-                        <View style={styles.pointsDisplayLarge}>
-                            <Droplet size={28} color={Colors.primary} fill={Colors.mint} strokeWidth={1.5} />
-                            <Text style={styles.pointsLarge}>{currentPoints}</Text>
-                        </View>
-                    </View>
-
-                    {/* Streaks Card */}
-                    <View style={styles.sectionCard}>
-                        <View style={styles.sectionHeader}>
-                            <Text style={styles.sectionTitle}>السلسلة</Text>
-                            <TouchableOpacity style={styles.moreButton}>
-                                <Text style={styles.moreText}>المزيد</Text>
-                                <ChevronLeft size={16} color={Colors.primary} />
-                            </TouchableOpacity>
-                        </View>
-                        <Text style={styles.sectionSubtitle}>
-                            حقق سلسلة ٥ أيام للحصول على ٥٠٪ نقاط إضافية
-                        </Text>
-                        <Text style={styles.streakHint}>اطلب مياه للبدء</Text>
-
-                        <StreakDays completedDays={1} />
-                    </View>
-
-                    {/* Bottom padding */}
-                    <View style={styles.bottomPadding} />
-                </ScrollView>
+                <TouchableOpacity style={styles.shareButton}>
+                    <Share2 size={18} color={Colors.primary} strokeWidth={2} />
+                    <Text style={styles.shareText}>مشاركة</Text>
+                </TouchableOpacity>
             </View>
-        </BeanzStyleBackground>
+
+            <ScrollView
+                style={styles.scrollView}
+                contentContainerStyle={styles.scrollContent}
+                showsVerticalScrollIndicator={false}
+            >
+                {/* Level Card */}
+                <LinearGradient
+                    colors={['#F5E6C8', '#EED9A8', '#E8CC88']}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    style={styles.levelCard}
+                >
+                    {/* Decorative circles */}
+                    <View style={styles.levelDecorCircle1} />
+                    <View style={styles.levelDecorCircle2} />
+
+                    <View style={styles.levelHeader}>
+                        <Text style={styles.levelTitle}>المستوى البرونزي</Text>
+                        <TouchableOpacity style={styles.detailsButton}>
+                            <Text style={styles.detailsText}>التفاصيل</Text>
+                            <ChevronLeft size={16} color={Colors.darkText} />
+                        </TouchableOpacity>
+                    </View>
+
+                    <View style={styles.pointsDisplay}>
+                        <View style={styles.pointsLeft}>
+                            <Text style={styles.pointsNumber}>{currentPoints}</Text>
+                            <Text style={styles.pointsLabel}>نقطة</Text>
+                        </View>
+                        <Text style={styles.pointsTarget}>{nextLevelPoints}</Text>
+                    </View>
+
+                    {/* Progress Bar */}
+                    <View style={styles.progressContainer}>
+                        <View style={styles.progressTrack}>
+                            <View style={[styles.progressFill, { width: `${progressPercent}%` }]} />
+                        </View>
+                    </View>
+
+                    <View style={styles.levelFooter}>
+                        <Text style={styles.levelFooterText}>الحالي</Text>
+                        <Text style={styles.levelFooterText}>للوصول للفضي</Text>
+                    </View>
+                </LinearGradient>
+
+                {/* Drops (Points) Card */}
+                <View style={styles.sectionCard}>
+                    <View style={styles.sectionHeader}>
+                        <Text style={styles.sectionTitle}>القطرات</Text>
+                        <TouchableOpacity style={styles.moreButton}>
+                            <Text style={styles.moreText}>المزيد</Text>
+                            <ChevronLeft size={16} color={Colors.primary} />
+                        </TouchableOpacity>
+                    </View>
+                    <Text style={styles.sectionSubtitle}>اجمع واستبدل نقاط المكافآت</Text>
+
+                    <View style={styles.pointsDisplayLarge}>
+                        <Droplet size={28} color={Colors.primary} fill={Colors.mint} strokeWidth={1.5} />
+                        <Text style={styles.pointsLarge}>{currentPoints}</Text>
+                    </View>
+                </View>
+
+                {/* Streaks Card */}
+                <View style={styles.sectionCard}>
+                    <View style={styles.sectionHeader}>
+                        <Text style={styles.sectionTitle}>السلسلة</Text>
+                        <TouchableOpacity style={styles.moreButton}>
+                            <Text style={styles.moreText}>المزيد</Text>
+                            <ChevronLeft size={16} color={Colors.primary} />
+                        </TouchableOpacity>
+                    </View>
+                    <Text style={styles.sectionSubtitle}>
+                        حقق سلسلة ٥ أيام للحصول على ٥٠٪ نقاط إضافية
+                    </Text>
+                    <Text style={styles.streakHint}>اطلب مياه للبدء</Text>
+
+                    <StreakDays completedDays={1} />
+                </View>
+
+                {/* Bottom padding */}
+                <View style={styles.bottomPadding} />
+            </ScrollView>
+        </View>
     );
 }
 
@@ -306,7 +303,7 @@ const styles = StyleSheet.create({
 
     // Section Cards
     sectionCard: {
-        backgroundColor: Colors.white,
+        backgroundColor: 'rgba(255,255,255,0.7)',
         borderRadius: Radius.xl,
         padding: Spacing.xl,
         marginBottom: Spacing.lg,

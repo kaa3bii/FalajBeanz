@@ -134,14 +134,14 @@ const styles = StyleSheet.create({
     bannerTitle: {
         fontSize: 20,
         fontWeight: '700',
-        color: Colors.white,
+        color: Colors.deepTeal,
         textAlign: 'right',
         marginBottom: Spacing.xs,
     },
     bannerSubtitle: {
         fontSize: 14,
         fontWeight: '400',
-        color: 'rgba(255,255,255,0.9)',
+        color: 'rgba(9, 107, 104, 0.85)',
         textAlign: 'right',
     },
     illustrationContainer: {
